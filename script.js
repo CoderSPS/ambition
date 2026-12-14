@@ -1,467 +1,189 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // Keep the page functional without the old design system.
 
-  const config = window.SUPABASE_CONFIG;
-  const hasConfig =
-    config &&
-    typeof config.url === 'string' &&
-    typeof config.publishableKey === 'string' &&
-    !config.url.includes('PASTE_YOUR_SUPABASE_API_URL_HERE') &&
-    !config.publishableKey.includes('PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE');
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-  const supabaseClient =
-    hasConfig && window.supabase
-      ? window.supabase.createClient(config.url, config.publishableKey)
-      : null;
-
-  const adminContent = document.querySelector('#adminContent');
-  const adminAccessMessage = document.querySelector('#adminAccessMessage');
-
-  if (adminContent && adminAccessMessage) {
-    const showAdminContent = async () => {
-      if (!supabaseClient) {
-        adminAccessMessage.textContent = 'Admin access is unavailable until Supabase is configured.';
-        return;
-      }
-
-      const { data, error } = await supabaseClient.auth.getUser();
-      const isAdmin = data.user && data.user.app_metadata && data.user.app_metadata.role === 'admin';
-
-      if (error || !isAdmin) {
-        adminAccessMessage.textContent = 'You must be signed in with an administrator account to view this page.';
-        return;
-      }
-
-      adminContent.classList.remove('is-hidden');
-    };
-
-    showAdminContent();
-  }
-
-  const applicationStorageKey = 'ambitionApplications';
-
-  const normalizeEmail = (email) => email.trim().toLowerCase();
-
-  const hasSubmittedApplication = (email) => {
-    try {
-      const applications = JSON.parse(localStorage.getItem(applicationStorageKey) || '{}');
-      const application = applications[normalizeEmail(email)];
-      return Boolean(application && application.status === 'accepted');
-    } catch (error) {
-      return false;
-    }
-  };
-
-  const recordApplication = (form) => {
-    const applications = JSON.parse(localStorage.getItem(applicationStorageKey) || '{}');
-    const formData = Object.fromEntries(new FormData(form).entries());
-    const email = normalizeEmail(formData.email || '');
-    applications[email] = {
-      ...formData,
-      submittedAt: new Date().toISOString(),
-      status: 'pending'
-    };
-    localStorage.setItem(applicationStorageKey, JSON.stringify(applications));
-  };
-
-  const inappropriatePatterns = [
-    /\b(?:fuck|shit|bitch|asshole|cunt|dick|piss|slut|whore)\b/i,
-    /\b(?:kill|murder|bomb|terrorize)\s+(?:you|them|us|people)\b/i,
-    /\b(?:nazi|nazis|white\s+power)\b/i
-  ];
-
-  const containsInappropriateContent = (values) =>
-    values.some((value) => inappropriatePatterns.some((pattern) => pattern.test(value)));
-
-  const showContentWarning = (message) => {
-    message.textContent = 'Please remove inappropriate language or threatening content before submitting.';
-  };
-
-  document.querySelectorAll('[data-password-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const passwordInput = document.querySelector(`#${button.dataset.passwordToggle}`);
-      const isHidden = passwordInput.type === 'password';
-      passwordInput.type = isHidden ? 'text' : 'password';
-      button.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-      button.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
-    });
-  });
-
-  const signupForm = document.querySelector('#signupForm');
-
-  if (signupForm) {
-    signupForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const message = document.querySelector('#signupMessage');
-      const password = document.querySelector('#password');
-      const confirmPassword = document.querySelector('#confirm-password');
-      const nameInput = document.querySelector('#name');
-      const emailInput = document.querySelector('#email');
-      const turnstileToken = signupForm.querySelector('[name="cf-turnstile-response"]');
-      const submitButton = signupForm.querySelector('button[type="submit"]');
-
-      if (!supabaseClient) {
-        message.textContent = 'Supabase is not configured yet. Add your API URL and project key in supabase-config.js.';
-        return;
-      }
-
-      if (!signupForm.checkValidity()) {
-        return;
-      }
-
-      if (containsInappropriateContent([nameInput.value])) {
-        showContentWarning(message);
-        nameInput.focus();
-        return;
-      }
-
-      if (password.value !== confirmPassword.value) {
-        message.textContent = 'Passwords do not match.';
-        confirmPassword.focus();
-        return;
-      }
-
-      if (!turnstileToken || !turnstileToken.value) {
-        message.textContent = 'Please complete the security check.';
-        return;
-      }
-
-      message.textContent = 'Creating account...';
-      submitButton.disabled = true;
-
-      const { error } = await supabaseClient.auth.signUp({
-        email: emailInput.value,
-        password: password.value,
-        options: {
-          data: {
-            full_name: nameInput.value,
-            terms_agreed: true,
-            terms_agreed_at: new Date().toISOString()
-          }
-        }
-      });
-
-      submitButton.disabled = false;
-
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      message.textContent = 'Account created. Check your email to verify, then log in.';
-      signupForm.reset();
-    });
-  }
-
-  const applyForm = document.querySelector('#applyForm');
-
-  if (applyForm) {
-    applyForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const message = document.querySelector('#applyMessage');
-      const emailInput = applyForm.querySelector('#email');
-      const submitButton = applyForm.querySelector('button[type="submit"]');
-
-      if (!applyForm.checkValidity()) {
-        applyForm.reportValidity();
-        return;
-      }
-
-      const applicationTextFields = Array.from(applyForm.querySelectorAll('input[type="text"], textarea'));
-      if (containsInappropriateContent(applicationTextFields.map((field) => field.value))) {
-        showContentWarning(message);
-        return;
-      }
-
-      submitButton.disabled = true;
-      message.textContent = 'Sending application...';
-
-      try {
-        const response = await fetch(applyForm.action, {
-          method: 'POST',
-          body: new FormData(applyForm),
-          headers: { Accept: 'application/json' }
+        mobileMenuBtn.addEventListener('click', function () {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
 
-        if (!response.ok) {
-          throw new Error('Application could not be sent. Please try again.');
-        }
-
-        recordApplication(applyForm);
-        message.textContent = 'Application sent. The Ambition team will review it before you can create a project.';
-        applyForm.reset();
-      } catch (error) {
-        message.textContent = error.message;
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
-
-    const emailFromQuery = new URLSearchParams(window.location.search).get('email');
-    if (emailFromQuery) {
-      applyForm.querySelector('#email').value = emailFromQuery;
-    }
-  }
-
-  const loginForm = document.querySelector('#loginForm');
-
-  if (loginForm) {
-    loginForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const message = document.querySelector('#loginMessage');
-      const emailInput = loginForm.querySelector('#email');
-      const passwordInput = loginForm.querySelector('#password');
-      const submitButton = loginForm.querySelector('button[type="submit"]');
-
-      if (!supabaseClient) {
-        message.textContent = 'Supabase is not configured yet. Add your API URL and project key in supabase-config.js.';
-        return;
-      }
-
-      message.textContent = 'Logging in...';
-      submitButton.disabled = true;
-
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email: emailInput.value,
-        password: passwordInput.value
-      });
-
-      submitButton.disabled = false;
-
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      message.textContent = 'Login successful. Redirecting...';
-      window.location.href = 'projects.html';
-    });
-  }
-
-  const galleryGrid = document.querySelector('.gallery-grid');
-
-  const renderGalleryProject = (project) => {
-    if (!galleryGrid || !project) {
-      return;
-    }
-
-    const card = document.createElement('article');
-    card.className = 'gallery-card';
-    const art = document.createElement('div');
-    art.className = 'gallery-art gallery-art-blue';
-    art.innerHTML = '<span>NEW<br />PROJECT</span>';
-    const copy = document.createElement('div');
-    copy.className = 'gallery-card-copy';
-    copy.innerHTML = '<span class="project-label">Community</span>';
-    const title = document.createElement('h3');
-    title.textContent = project.name;
-    const description = document.createElement('p');
-    description.textContent = project.description;
-    const author = document.createElement('span');
-    author.className = 'gallery-author';
-    author.textContent = 'By Ambition Creator';
-    copy.append(title, description, author);
-    card.append(art, copy);
-
-    galleryGrid.prepend(card);
-  };
-
-  const loadGalleryProjects = async () => {
-    if (!supabaseClient || !galleryGrid) {
-      return;
-    }
-
-    const { data, error } = await supabaseClient
-      .from('projects')
-      .select('name, description, created_at')
-      .order('created_at', { ascending: false })
-      .limit(12);
-
-    if (error || !Array.isArray(data)) {
-      return;
-    }
-
-    data.forEach((project) => renderGalleryProject(project));
-  };
-
-  loadGalleryProjects();
-
-  const newProjectPanel = document.querySelector('#newProjectPanel');
-
-  if (newProjectPanel) {
-    newProjectPanel.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const message = document.querySelector('#newProjectMessage');
-      const submitButton = newProjectPanel.querySelector('button[type="submit"]');
-      const nameInput = newProjectPanel.querySelector('[name="project-name"]');
-      const descriptionInput = newProjectPanel.querySelector('[name="project-description"]');
-
-      if (!supabaseClient) {
-        message.textContent = 'Supabase is not configured yet. Add your API URL and project key in supabase-config.js.';
-        return;
-      }
-
-      const { data: authData, error: authError } = await supabaseClient.auth.getUser();
-
-      if (authError || !authData.user) {
-        message.textContent = 'Please log in before creating a project.';
-        return;
-      }
-
-      if (!hasSubmittedApplication(authData.user.email || '')) {
-        message.textContent = 'Your application must be accepted before you can create a project.';
-        return;
-      }
-
-      if (!newProjectPanel.checkValidity()) {
-        newProjectPanel.reportValidity();
-        return;
-      }
-
-      if (containsInappropriateContent([nameInput.value, descriptionInput.value])) {
-        showContentWarning(message);
-        return;
-      }
-
-      submitButton.disabled = true;
-      message.textContent = 'Creating project...';
-
-      const newProject = {
-        owner_id: authData.user.id,
-        name: nameInput.value.trim(),
-        description: descriptionInput.value.trim()
-      };
-
-      const { data: insertedProjects, error } = await supabaseClient
-        .from('projects')
-        .insert(newProject)
-        .select('name, description, created_at')
-        .limit(1);
-
-      submitButton.disabled = false;
-
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      if (Array.isArray(insertedProjects) && insertedProjects[0]) {
-        renderGalleryProject(insertedProjects[0]);
-      }
-
-      message.textContent = 'Project created and added to the gallery.';
-      newProjectPanel.reset();
-      newProjectPanel.classList.add('is-hidden');
-    });
-  }
-
-  document.querySelectorAll('[data-toggle-panel]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const panel = document.querySelector(`#${button.dataset.togglePanel}`);
-      panel.classList.toggle('is-hidden');
-    });
-  });
-
-  const mediaInput = document.querySelector('.media-input');
-  const mediaPreview = document.querySelector('.media-preview');
-
-  if (mediaInput && mediaPreview) {
-    mediaInput.addEventListener('change', () => {
-      mediaPreview.replaceChildren();
-      Array.from(mediaInput.files).forEach((file) => {
-        const preview = document.createElement(file.type.startsWith('video/') ? 'video' : 'img');
-        preview.src = URL.createObjectURL(file);
-        preview.setAttribute('aria-label', file.name);
-        if (preview.tagName === 'VIDEO') {
-          preview.controls = true;
-        }
-        mediaPreview.appendChild(preview);
-      });
-    });
-  }
-
-  document.querySelectorAll('#updateForm').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const button = form.querySelector('button[type="submit"]');
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      const updateMessage = form.querySelector('.form-message') || document.createElement('p');
-      if (containsInappropriateContent([
-        form.querySelector('[name="update-title"]').value,
-        form.querySelector('[name="update-body"]').value
-      ])) {
-        showContentWarning(updateMessage);
-        if (!updateMessage.parentElement) {
-          updateMessage.className = 'form-message';
-          form.insertBefore(updateMessage, button);
-        }
-        return;
-      }
-
-      button.textContent = 'Saved locally';
-      button.disabled = true;
-    });
-  });
-
-  const applicationList = document.querySelector('#applicationList');
-
-  if (applicationList) {
-    const renderApplications = () => {
-      let applications = {};
-      try {
-        applications = JSON.parse(localStorage.getItem(applicationStorageKey) || '{}');
-      } catch (error) {
-        applicationList.textContent = 'Applications could not be loaded.';
-        return;
-      }
-
-      applicationList.replaceChildren();
-      const entries = Object.entries(applications);
-
-      if (!entries.length) {
-        applicationList.textContent = 'No applications have been submitted yet.';
-        return;
-      }
-
-      entries.forEach(([email, application]) => {
-        const item = document.createElement('article');
-        item.className = 'application-review-card';
-        const title = document.createElement('h2');
-        title.textContent = application.name || email;
-        const status = document.createElement('span');
-        status.className = `application-status application-status-${application.status || 'pending'}`;
-        status.textContent = application.status || 'pending';
-        const details = document.createElement('p');
-        details.textContent = `${email} | ${application.project_idea || 'No idea provided'}`;
-        const reason = document.createElement('p');
-        reason.textContent = application.application_reason || '';
-        const actions = document.createElement('div');
-        actions.className = 'application-review-actions';
-
-        ['accepted', 'rejected'].forEach((nextStatus) => {
-          const button = document.createElement('button');
-          button.className = nextStatus === 'accepted' ? 'btn btn-primary' : 'btn';
-          button.type = 'button';
-          button.textContent = nextStatus === 'accepted' ? 'Accept application' : 'Reject application';
-          button.addEventListener('click', () => {
-            applications[email] = { ...application, status: nextStatus };
-            localStorage.setItem(applicationStorageKey, JSON.stringify(applications));
-            renderApplications();
-          });
-          actions.appendChild(button);
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
         });
 
-        item.append(title, status, details, reason, actions);
-        applicationList.appendChild(item);
-      });
-    };
+        // Dual-Pillar Interactive Switcher
+        function switchPillar(pillar) {
+            const hardwareTab = document.getElementById('pillar-tab-hardware');
+            const webTab = document.getElementById('pillar-tab-web');
+            const hardwareContent = document.getElementById('pillar-content-hardware');
+            const webContent = document.getElementById('pillar-content-web');
 
-    renderApplications();
-  }
-});
+            if (pillar === 'hardware') {
+                hardwareTab.classList.add('active');
+                hardwareTab.setAttribute('aria-selected', 'true');
+                webTab.classList.remove('active');
+                webTab.setAttribute('aria-selected', 'false');
 
+                hardwareContent.classList.remove('hidden');
+                webContent.classList.add('hidden');
+            } else {
+                webTab.classList.add('active');
+                webTab.setAttribute('aria-selected', 'true');
+                hardwareTab.classList.remove('active');
+                hardwareTab.setAttribute('aria-selected', 'false');
+
+                webContent.classList.remove('hidden');
+                hardwareContent.classList.add('hidden');
+            }
+        }
+
+        // Founding Cohort Spot Claim Helper
+        function claimFoundingSpot(spotName) {
+            selectActionTab('website');
+            const goalsField = document.getElementById('web-goals');
+            if (goalsField) {
+                goalsField.value = 'Applying for Founding Cohort Spot (' + spotName + '): ';
+                setTimeout(function () {
+                    goalsField.focus();
+                }, 150);
+            }
+        }
+
+        // 3-in-1 Action Hub Tab Switcher
+        let activeActionTab = 'donate';
+        let supabaseClient;
+
+        function getSupabaseClient() {
+            if (!supabaseClient) {
+                if (!window.supabase || !window.SUPABASE_CONFIG) {
+                    throw new Error('Supabase is not available. Check the Supabase client and configuration scripts.');
+                }
+
+                const config = window.SUPABASE_CONFIG;
+                if (!config.url || !config.publishableKey) {
+                    throw new Error('Supabase URL or publishable key is missing from supabase-config.js.');
+                }
+
+                supabaseClient = window.supabase.createClient(config.url, config.publishableKey);
+            }
+
+            return supabaseClient;
+        }
+
+        function selectActionTab(tabKey) {
+            activeActionTab = tabKey;
+            const keys = ['donate', 'request', 'website'];
+
+            document.getElementById('form-confirmation').classList.add('hidden');
+            document.getElementById('submission-error').classList.add('hidden');
+
+            keys.forEach(function (key) {
+                const btn = document.getElementById('tab-' + key);
+                const form = document.getElementById('form-' + key);
+
+                if (key === tabKey) {
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    form.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                    form.classList.add('hidden');
+                }
+            });
+        }
+
+        function getSubmissionPayload(form, type) {
+            const formData = new FormData(form);
+
+            if (type === 'donate') {
+                return {
+                    submission_type: 'donate',
+                    name: formData.get('name').trim(),
+                    email: formData.get('email').trim(),
+                    town: formData.get('town').trim(),
+                    device_count: Number(formData.get('device_count')),
+                    notes: formData.get('notes').trim() || null,
+                    receipt_requested: formData.has('receipt_requested')
+                };
+            }
+
+            if (type === 'request') {
+                return {
+                    submission_type: 'request',
+                    name: formData.get('name').trim(),
+                    contact: formData.get('contact').trim(),
+                    town: formData.get('town').trim(),
+                    need_description: formData.get('need_description').trim()
+                };
+            }
+
+            return {
+                submission_type: 'website',
+                name: formData.get('name').trim(),
+                email: formData.get('email').trim(),
+                town: formData.get('town').trim(),
+                current_website: formData.get('current_website').trim() || null,
+                project_goals: formData.get('project_goals').trim()
+            };
+        }
+
+        // Save the submission before showing the success confirmation.
+        async function handleActionSubmit(event, type) {
+            event.preventDefault();
+
+            const confirmBanner = document.getElementById('form-confirmation');
+            const confirmTitle = document.getElementById('confirm-title');
+            const confirmMessage = document.getElementById('confirm-message');
+            const errorMessage = document.getElementById('submission-error');
+            const form = event.currentTarget;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+
+            errorMessage.classList.add('hidden');
+            confirmBanner.classList.add('hidden');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            try {
+                const { error } = await getSupabaseClient()
+                    .from('action_submissions')
+                    .insert(getSubmissionPayload(form, type));
+
+                if (error) {
+                    throw error;
+                }
+
+                if (type === 'donate') {
+                    confirmTitle.textContent = 'Laptop Donation Submitted!';
+                    confirmMessage.textContent = 'Thank you for supporting Ambition. Our Hardware & Operations Leads will email you within 24 hours to arrange pickup/drop-off and coordinate a written donation acknowledgment through our fiscal sponsor, The Hack Foundation (EIN: 81-2908499).';
+                } else if (type === 'request') {
+                    confirmTitle.textContent = 'Laptop Request Received!';
+                    confirmMessage.textContent = 'We have received your request. As donated laptops are wiped and refurbished by our student team, we will reach out directly to coordinate a free handoff.';
+                } else {
+                    confirmTitle.textContent = 'Founding Cohort Application Submitted!';
+                    confirmMessage.textContent = 'Thank you! Our Web Dev & Outreach Leads will review your project goals and follow up within 48 hours to schedule a quick 20-minute discovery call.';
+                }
+
+                form.classList.add('hidden');
+                confirmBanner.classList.remove('hidden');
+                form.reset();
+            } catch (error) {
+                console.error('Unable to submit the action form to Supabase.', error);
+                errorMessage.textContent = 'We could not submit your response. Please try again in a moment or email contact@ambitionproject.org.';
+                errorMessage.classList.remove('hidden');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
+
+        function resetActionForm() {
+            document.getElementById('form-confirmation').classList.add('hidden');
+            document.getElementById('form-' + activeActionTab).classList.remove('hidden');
+            document.getElementById('submission-error').classList.add('hidden');
+        }
