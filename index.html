@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambition — Fueling Local Ambition</title>
+        <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. Sticky Navbar -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#mission" class="brand" aria-label="Ambition Home">
+                <span class="monogram">AM</span>
+                <span class="brand-name">Ambition</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#mission">Mission</a>
+                <a href="#pillars">Programs</a>
+                <a href="#eligibility">Eligibility</a>
+                <a href="#founding-cohort">Founding Cohort</a>
+                <a href="#faq">FAQ</a>
+                <a href="#impact">Impact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#get-involved" class="btn btn-primary btn-sm">Get Involved</a>
+                <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="#mission">Mission</a>
+            <a href="#pillars">Dual Pillars</a>
+            <a href="#eligibility">Who We Serve</a>
+            <a href="#what-to-expect">What to Expect</a>
+            <a href="#founding-cohort">Founding Cohort</a>
+            <a href="#faq">FAQ</a>
+            <a href="#impact">Impact &amp; Transparency</a>
+            <a href="#get-involved">Get Involved</a>
+            <a href="#team">Team</a>
+            <a href="#privacy">Privacy</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="mission" class="hero swiss-grid">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Fiscally sponsored by The Hack Foundation (d.b.a. Hack Club) &bull; Day 0 Launch</span>
+                </div>
+
+                <h1>Fueling local ambition—with free hardware and modern websites.</h1>
+
+                <p>
+                    We are a team of 4 student builders in Hillsborough Township refurbishing donated laptops for local families and building fast, zero-cost websites for Somerset County community organizations—so ambition never stalls for lack of technology.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#action-hub" onclick="selectActionTab('donate')" class="btn btn-primary">
+                        <span>Donate / Request Tech</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#action-hub" onclick="selectActionTab('website')" class="btn btn-outline">
+                        <span>Apply for a Free Website</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Honest Day 0 Goals Bar (4-Column Grid) -->
+    <section class="goals-bar" aria-label="Day 0 Goals and Capacity">
+        <div class="container">
+            <div class="goals-grid">
+                <!-- Cell 1 -->
+                <div class="goal-cell">
+                    <div class="goal-header">
+                        <span class="goal-label">Laptops Refurbished</span>
+                        <span class="tag tag-blue">Goal: 25 in 2026</span>
+                    </div>
+                    <div class="goal-number">0</div>
+                    <div>
+                        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="25">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <p class="goal-sub">0% of 2026 goal &bull; Be our first donor</p>
+                    </div>
+                </div>
+
+                <!-- Cell 2 -->
+                <div class="goal-cell">
+                    <div class="goal-header">
+                        <span class="goal-label">Partner Sites Launched</span>
+                        <span class="tag tag-green">Open Spots</span>
+                    </div>
+                    <div class="goal-number">0</div>
+                    <p class="goal-sub">3 Open Founding Spots Available</p>
+                </div>
+
+                <!-- Cell 3 -->
+                <div class="goal-cell">
+                    <div class="goal-header">
+                        <span class="goal-label">Cost to Families &amp; Non-Profits</span>
+                        <span class="tag tag-green">Zero Fees</span>
+                    </div>
+                    <div class="goal-number">$0</div>
+                    <p class="goal-sub">100% Volunteer &amp; Grant Supported</p>
+                </div>
+
+                <!-- Cell 4 -->
+                <div class="goal-cell">
+                    <div class="goal-header">
+                        <span class="goal-label">Student Builders</span>
+                        <span class="tag tag-neutral">Core Team</span>
+                    </div>
+                    <div class="goal-number">4</div>
+                    <p class="goal-sub">Wiping drives &amp; shipping code locally</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Dual-Pillar Interactive Switcher -->
+    <section id="pillars" class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">How Ambition Works</p>
+                <h2 class="section-title">Two tracks. One local digital equity loop.</h2>
+                <p class="section-desc">
+                    Switch between our two core initiatives to see how we turn unused office hardware into student laptops and modernize local non-profit websites at $0 cost.
+                </p>
+            </div>
+
+            <!-- Interactive Pillar Switcher -->
+            <div class="pillar-switcher" role="tablist" aria-label="Ambition Core Pillars">
+                <button type="button" id="pillar-tab-hardware" class="pillar-tab-btn active" role="tab" aria-selected="true" onclick="switchPillar('hardware')">
+                    01 / Hardware Refurbishment
+                </button>
+                <button type="button" id="pillar-tab-web" class="pillar-tab-btn" role="tab" aria-selected="false" onclick="switchPillar('web')">
+                    02 / Community Web Studio
+                </button>
+            </div>
+
+            <!-- Pillar 01 Content -->
+            <div id="pillar-content-hardware" class="pillar-panel" role="tabpanel">
+                <div class="pillar-panel-top">
+                    <div>
+                        <span class="tag tag-blue">TRACK 01 &bull; HARDWARE EQUITY</span>
+                        <h3 style="font-size: 1.45rem; font-weight: 800; margin-top: 0.5rem;">Refurbished Laptop Drive</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                            Giving retired business and household laptops a fast second life for students and families.
+                        </p>
+                    </div>
+                    <a href="#action-hub" onclick="selectActionTab('donate')" class="btn btn-outline btn-sm">Donate or Request Tech &rarr;</a>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">STEP 01</span>
+                        <h4>Secure Data Wipe (DBAN / BIOS)</h4>
+                        <p>Every donated drive is cryptographically erased using DBAN or built-in BIOS secure-erase protocols before any refurbishment begins, protecting donor privacy.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">STEP 02</span>
+                        <h4>ChromeOS Flex &amp; Linux Mint Install</h4>
+                        <p>We test batteries, keyboards, and Wi-Fi cards, then install lightweight ChromeOS Flex or Linux Mint so older hardware boots in seconds and runs modern web tools smoothly.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">STEP 03</span>
+                        <h4>Free Local Distribution</h4>
+                        <p>Completed laptops and chargers are matched directly with local students, job seekers, and families at $0 cost. Laptop donors may request a written donation acknowledgment through our fiscal sponsor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 02 Content -->
+            <div id="pillar-content-web" class="pillar-panel hidden" role="tabpanel">
+                <div class="pillar-panel-top">
+                    <div>
+                        <span class="tag tag-blue">TRACK 02 &bull; DIGITAL PRESENCE</span>
+                        <h3 style="font-size: 1.45rem; font-weight: 800; margin-top: 0.5rem;">Community Web Studio</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                            Replacing broken, outdated charity websites with fast, mobile-friendly digital hubs.
+                        </p>
+                    </div>
+                    <a href="#action-hub" onclick="selectActionTab('website')" class="btn btn-outline btn-sm">Apply for a Free Build &rarr;</a>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">STEP 01</span>
+                        <h4>Discovery &amp; Content Audit</h4>
+                        <p>We meet with your organization for 20 minutes to map out what visitors actually need—hours, donation links, volunteer signups, and mobile readability.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">STEP 02</span>
+                        <h4>Custom Fast Static Build</h4>
+                        <p>Our student developers hand-craft a clean, accessible, responsive website with zero bloated templates or recurring plugin fees.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">STEP 03</span>
+                        <h4>Free Hosting &amp; SEO Setup</h4>
+                        <p>We deploy your site on reliable zero-cost infrastructure (GitHub Pages / Vercel), configure local search SEO, and train your staff on easy updates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eligibility" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Local Service Area</p>
+                <h2 class="section-title">Who We Serve</h2>
+                <p class="section-desc">
+                    We serve Hillsborough Township, New Jersey, and surrounding Somerset County communities, including Manville, Somerville, Branchburg, and Montgomery.
+                </p>
+            </div>
+
+            <div class="content-cards">
+                <article class="content-card">
+                    <h3>Refurbished Laptop Assistance</h3>
+                    <p>K–12 students, college students, and local families may request a laptop if they lack reliable access to a personal computer for schoolwork, job applications, or essential online tasks.</p>
+                    <h4>How requests are prioritized</h4>
+                    <p>Priority goes to households with no working computer at home and students referred by a local school counselor, library, or community partner. While inventory is limited, we provide one laptop per household.</p>
+                </article>
+
+                <article class="content-card">
+                    <h3>Free Community Websites</h3>
+                    <p>We consider local 501(c)(3) nonprofits, school booster clubs, civic groups, and mutual-aid initiatives serving Somerset County.</p>
+                    <ul>
+                        <li>The organization serves the local community directly; we do not build sites for for-profit businesses or political campaigns.</li>
+                        <li>It has no standalone website or relies on an outdated, non-mobile-friendly site.</li>
+                        <li>It can provide basic text, photos, and a point of contact to review the site before launch.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-to-expect" class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">The Details</p>
+                <h2 class="section-title">What to Expect</h2>
+                <p class="section-desc">Clear expectations for donating a device, requesting a laptop, or partnering on a website.</p>
+            </div>
+
+            <div class="content-cards content-cards-three">
+                <article class="content-card">
+                    <h3>Donating a Laptop</h3>
+                    <p>We accept Windows and Mac laptops and Chromebooks generally manufactured within the last 8–10 years, including working, outdated, or repairable devices. Cracked screens, failed motherboards, or missing chargers may still be useful for salvaged RAM and SSDs.</p>
+                    <h4>We cannot accept</h4>
+                    <p>Devices with swollen, leaking, or punctured lithium-ion batteries; severe water damage or biohazards; or corporate-locked/MDM-enrolled devices that cannot be reset.</p>
+                    <h4>Pickup and drop-off</h4>
+                    <p>Free porch or office pickup is available in Hillsborough. We can also arrange a handoff at a public community location, such as Hillsborough Public Library.</p>
+                </article>
+
+                <article class="content-card">
+                    <h3>Receiving a Laptop</h3>
+                    <p>Each laptop is securely wiped and tested for battery health, Wi-Fi, keyboard, and webcam function. When available, salvaged RAM or SSD storage is used to upgrade devices.</p>
+                    <p>Recipients get a compatible charger, ChromeOS Flex or Linux Mint with free office and web tools, a quick-start sheet, and 30 days of basic troubleshooting support. Devices are donated as-is with no long-term hardware warranty.</p>
+                </article>
+
+                <article class="content-card">
+                    <h3>Partnering on a Website</h3>
+                    <p>Each project includes a custom, responsive 1–5 page site, mobile optimization, contact/intake form setup, basic search visibility, and $0/month static hosting through GitHub Pages or Cloudflare Pages.</p>
+                    <p>Your organization registers and owns its .org domain (typically about $12/year); we configure DNS at no charge. We provide launch setup and minor text/photo updates for 90 days, then hand over documentation. Later edits depend on team capacity.</p>
+                    <p>We do not build e-commerce stores, custom databases, or complex web apps.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Founding Cohort Showcase (Honest Day 0) -->
+    <section id="founding-cohort" class="section section-white">
+        <div class="container">
+            <div class="cohort-top-row">
+                <div class="section-header">
+                    <p class="section-eyebrow">Honest Day 0 Launch</p>
+                    <h2 class="section-title">Founding Cohort &bull; 3 Open Partner Spots</h2>
+                    <p class="section-desc">
+                        We don't fake past clients. We are brand new and reserving our first three full web builds for local organizations ready to modernize their online presence for free.
+                    </p>
+                </div>
+
+                <div class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>3 of 3 Founding Spots Open</span>
+                </div>
+            </div>
+
+            <div class="cards-grid-3">
+                <!-- Spot 01 -->
+                <article class="spot-card">
+                    <div>
+                        <div class="spot-banner">
+                            <span class="mono" style="font-size: 0.75rem; font-weight: 700;">SPOT 01 // OPEN</span>
+                            <span class="tag tag-green">$0 Build + Hosting</span>
+                        </div>
+                        <div class="spot-body">
+                            <span class="tag tag-neutral">Food Security</span>
+                            <h3>01 / Food Pantry or Mutual Aid</h3>
+                            <p>
+                                Built for neighborhood food banks, community fridges, or mutual aid groups that need clear distribution schedules and donation wishlists on mobile.
+                            </p>
+                            <div class="deliverables-box">
+                                <strong>Includes:</strong> Hours &amp; Map &bull; Supply Wishlist &bull; Volunteer Form
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spot-footer">
+                        <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">~2 week turnaround</span>
+                        <a href="#action-hub" onclick="claimFoundingSpot('01 / Food Pantry or Mutual Aid')" class="btn btn-primary btn-sm">Claim This Spot</a>
+                    </div>
+                </article>
+
+                <!-- Spot 02 -->
+                <article class="spot-card">
+                    <div>
+                        <div class="spot-banner">
+                            <span class="mono" style="font-size: 0.75rem; font-weight: 700;">SPOT 02 // OPEN</span>
+                            <span class="tag tag-green">$0 Build + Hosting</span>
+                        </div>
+                        <div class="spot-body">
+                            <span class="tag tag-neutral">Youth &amp; Education</span>
+                            <h3>02 / Youth Club or School Org</h3>
+                            <p>
+                                Designed for student-led clubs, robotics teams, tutoring groups, or youth leagues looking to share event calendars and attract local sponsors.
+                            </p>
+                            <div class="deliverables-box">
+                                <strong>Includes:</strong> Event Schedule &bull; Sponsor Deck Page &bull; Signup Hub
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spot-footer">
+                        <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">~2 week turnaround</span>
+                        <a href="#action-hub" onclick="claimFoundingSpot('02 / Youth Club or School Org')" class="btn btn-primary btn-sm">Claim This Spot</a>
+                    </div>
+                </article>
+
+                <!-- Spot 03 -->
+                <article class="spot-card">
+                    <div>
+                        <div class="spot-banner">
+                            <span class="mono" style="font-size: 0.75rem; font-weight: 700;">SPOT 03 // OPEN</span>
+                            <span class="tag tag-green">$0 Build + Hosting</span>
+                        </div>
+                        <div class="spot-body">
+                            <span class="tag tag-neutral">Community Care</span>
+                            <h3>03 / Senior Center or Shelter</h3>
+                            <p>
+                                Tailored for senior centers, local shelters, or animal rescues needing an accessible, high-contrast website that families can navigate effortlessly.
+                            </p>
+                            <div class="deliverables-box">
+                                <strong>Includes:</strong> Accessible Large-Type UI &bull; Resource Directory &bull; Contact
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spot-footer">
+                        <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">~2 week turnaround</span>
+                        <a href="#action-hub" onclick="claimFoundingSpot('03 / Senior Center or Shelter')" class="btn btn-primary btn-sm">Claim This Spot</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 3-in-1 Action Hub (Interactive Tabs + Forms) -->
+    <section id="action-hub" class="section">
+        <div class="container">
+            <div class="section-header" style="margin-left: auto; margin-right: auto; text-align: center;">
+                <p class="section-eyebrow">Action Hub</p>
+                <h2 class="section-title">Start a donation, request, or website build.</h2>
+                <p class="section-desc">
+                    Select an option below. Our student leads review submissions daily and respond within 24–48 hours.
+                </p>
+                <a href="https://hcb.hackclub.com/donations/start/ambition" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                    Make a Monetary Donation Through HCB
+                </a>
+                <p class="section-desc">HCB securely processes monetary donations through Stripe and automatically provides an instant tax receipt.</p>
+            </div>
+
+            <div class="action-box">
+                <!-- Tabs -->
+                <div class="action-tabs" role="tablist" aria-label="Action Hub Forms">
+                    <button type="button" id="tab-donate" class="action-tab-btn active" role="tab" aria-selected="true" onclick="selectActionTab('donate')">
+                        1. Donate Laptops
+                    </button>
+                    <button type="button" id="tab-request" class="action-tab-btn" role="tab" aria-selected="false" onclick="selectActionTab('request')">
+                        2. Request a Laptop
+                    </button>
+                    <button type="button" id="tab-website" class="action-tab-btn" role="tab" aria-selected="false" onclick="selectActionTab('website')">
+                        3. Apply for a Free Website
+                    </button>
+                </div>
+
+                <div class="action-body">
+                    <p id="submission-error" class="form-error hidden" role="alert"></p>
+
+                    <!-- Inline Confirmation Message -->
+                    <div id="form-confirmation" class="confirmation-banner hidden" role="status" aria-live="polite">
+                        <h3 id="confirm-title">Submission Received!</h3>
+                        <p id="confirm-message">Thank you for reaching out to Ambition. Our team will follow up shortly.</p>
+                        <button type="button" onclick="resetActionForm()" class="btn btn-outline btn-sm">Submit Another Response</button>
+                    </div>
+
+                    <!-- Tab 1: Donate Laptops -->
+                    <form id="form-donate" onsubmit="handleActionSubmit(event, 'donate')">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="donate-name" class="form-label">Organization / Individual Name *</label>
+                                <input id="donate-name" name="name" type="text" class="form-control" required maxlength="160" placeholder="Jane Doe or Acme Local Law">
+                            </div>
+                            <div class="form-group">
+                                <label for="donate-email" class="form-label">Email Address *</label>
+                                <input id="donate-email" name="email" type="email" class="form-control" required maxlength="320" placeholder="jane@example.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donate-town" class="form-label">Pickup Town *</label>
+                            <input id="donate-town" name="town" type="text" class="form-control" required maxlength="100" placeholder="Hillsborough">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donate-count" class="form-label">Number of Devices *</label>
+                            <input id="donate-count" name="device_count" type="number" min="1" max="10000" step="1" class="form-control" required placeholder="e.g., 1 or 5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donate-notes" class="form-label">Condition Notes (Models, Chargers, Issues)</label>
+                            <textarea id="donate-notes" name="notes" rows="3" maxlength="4000" class="form-control" placeholder="e.g., 3 Dell Latitude laptops from 2020, chargers included, working screens."></textarea>
+                        </div>
+
+                        <label class="checkbox-row" for="donate-receipt">
+                            <input id="donate-receipt" name="receipt_requested" type="checkbox" checked>
+                            <span>I would like to receive a written donation acknowledgment through our fiscal sponsor, The Hack Foundation (EIN: 81-2908499).</span>
+                        </label>
+
+                        <button type="submit" class="btn btn-accent">Schedule Laptop Donation</button>
+                    </form>
+
+                    <!-- Tab 2: Request a Laptop -->
+                    <form id="form-request" class="hidden" onsubmit="handleActionSubmit(event, 'request')">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="request-name" class="form-label">Applicant Full Name *</label>
+                                <input id="request-name" name="name" type="text" class="form-control" required maxlength="160" placeholder="Alex Rivera">
+                            </div>
+                            <div class="form-group">
+                                <label for="request-contact" class="form-label">Email or Phone Number *</label>
+                                <input id="request-contact" name="contact" type="text" class="form-control" required maxlength="320" placeholder="alex@email.com or (555) 234-5678">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="request-town" class="form-label">Town of Residence *</label>
+                            <input id="request-town" name="town" type="text" class="form-control" required maxlength="100" placeholder="Hillsborough">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="request-need" class="form-label">Student or Family Need Description *</label>
+                            <textarea id="request-need" name="need_description" rows="4" maxlength="4000" class="form-control" required placeholder="Tell us briefly how a refurbished laptop will help with schoolwork, college applications, coding, or family needs."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent">Submit Free Laptop Request</button>
+                    </form>
+
+                    <!-- Tab 3: Apply for a Free Website -->
+                    <form id="form-website" class="hidden" onsubmit="handleActionSubmit(event, 'website')">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="web-org" class="form-label">Organization Name *</label>
+                                <input id="web-org" name="name" type="text" class="form-control" required maxlength="160" placeholder="Neighborhood Food Pantry">
+                            </div>
+                            <div class="form-group">
+                                <label for="web-email" class="form-label">Contact Email *</label>
+                                <input id="web-email" name="email" type="email" class="form-control" required maxlength="320" placeholder="director@localpantry.org">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="web-town" class="form-label">Organization Town *</label>
+                            <input id="web-town" name="town" type="text" class="form-control" required maxlength="100" placeholder="Hillsborough">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="web-url" class="form-label">Current Website URL (if any)</label>
+                            <input id="web-url" name="current_website" type="url" maxlength="2048" class="form-control" placeholder="https://... or leave blank if starting from scratch">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="web-goals" class="form-label">Project Goals *</label>
+                            <textarea id="web-goals" name="project_goals" rows="4" maxlength="4000" class="form-control" required placeholder="Share which Founding Cohort spot fits best and what visitors need on your site (hours, donation buttons, volunteer signups, etc.)."></textarea>
+                        </div>
+
+                        <p class="form-help">Questions about applying? Email <a href="mailto:apply@ambitionproject.org">apply@ambitionproject.org</a>.</p>
+                        <button type="submit" class="btn btn-accent">Apply for Free Website Build</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Good to Know</p>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Answers for laptop donors, applicants, and community organizations.</p>
+            </div>
+
+            <div class="faq-group">
+                <h3>For Laptop Donors</h3>
+                <details class="faq-item">
+                    <summary>Is the data on my donated laptop safe?</summary>
+                    <p>We use multi-pass erasure or a cryptographic reset before installing a fresh operating system. If we cannot verify that a drive can be wiped, we physically destroy it.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I get a tax receipt?</summary>
+                    <p>Ambition is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN: 81-2908499). We provide a written donation acknowledgment describing the item received. Donors determine fair market value for tax purposes.</p>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h3>For Laptop Applicants</h3>
+                <details class="faq-item">
+                    <summary>How much does a refurbished laptop cost?</summary>
+                    <p>$0. Laptops are provided free to eligible local students and families while inventory is available.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How long is the wait?</summary>
+                    <p>Wait times vary because we rely on community donations. A typical wait is 2–6 weeks, depending on available inventory.</p>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h3>For Community Organizations</h3>
+                <details class="faq-item">
+                    <summary>Are there hidden website or hosting fees?</summary>
+                    <p>No monthly hosting fee. Sites use free-tier static hosting through GitHub Pages or Cloudflare Pages. The organization owns and pays for its own .org domain, typically about $12 per year.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What if we already have a domain?</summary>
+                    <p>Keep it. Your organization retains ownership, and we can connect it to the new site at no charge.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="get-involved" class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Join the Effort</p>
+                <h2 class="section-title">Other Ways to Get Involved</h2>
+                <p class="section-desc">People and organizations across Hillsborough and Somerset County can help close the local technology gap.</p>
+            </div>
+
+            <div class="content-cards">
+                <article class="content-card">
+                    <h3>High School Volunteers</h3>
+                    <p>Students in Hillsborough and Somerset County can join the volunteer roster to help with hardware diagnostics, Linux or ChromeOS installs, flyer distribution, and front-end web builds.</p>
+                    <a class="btn btn-outline btn-sm" href="mailto:contact@ambitionproject.org?subject=Student%20volunteer%20interest">Ask about volunteering</a>
+                </article>
+
+                <article class="content-card">
+                    <h3>Local Businesses &amp; IT Teams</h3>
+                    <p>Coordinate an annual office laptop refresh drive, help fund replacement chargers or SSDs (about $15–$25 per device), or ask about being featured as a local community supporter.</p>
+                    <a class="btn btn-outline btn-sm" href="mailto:contact@ambitionproject.org?subject=Business%20partnership">Discuss a partnership</a>
+                </article>
+
+                <article class="content-card">
+                    <h3>Schools, Libraries &amp; Civic Hosts</h3>
+                    <p>Host a labeled laptop collection bin for two weeks or share the laptop request form with students and families who may need a device.</p>
+                    <a class="btn btn-outline btn-sm" href="mailto:contact@ambitionproject.org?subject=Community%20collection%20host">Host a collection</a>
+                </article>
+
+                <article class="content-card">
+                    <h3>Make a Monetary Contribution</h3>
+                    <p>Contributions help pay for replacement chargers, USB drives, and repair parts. HCB handles payment processing and the donation receipt.</p>
+                    <a class="btn btn-primary btn-sm" href="https://hcb.hackclub.com/donations/start/ambition" target="_blank" rel="noopener noreferrer">Donate through HCB</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 4-Person Team Grid -->
+    <section id="team" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Student Leadership</p>
+                <h2 class="section-title">Meet the 4-person founding team.</h2>
+                <p class="section-desc">
+                    Four high school builders dividing hardware engineering, web development, local outreach, and fiscal sponsor operations so every project ships reliably.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <div class="team-card">
+                    <div>
+                        <div class="team-num">01</div>
+                        <span class="team-role">Founder &amp; Refurb Lead</span>
+                        <h3 class="team-name">Shaurya Singh</h3>
+                        <p class="team-bio">
+                            Oversees hardware diagnostics, secure drive wiping, and installing lightweight ChromeOS Flex or Linux Mint on donated machines.
+                        </p>
+                    </div>
+                    <div class="team-focus">Focus: Diagnostics &amp; OS Flashing</div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="team-card">
+                    <div>
+                        <div class="team-num">02</div>
+                        <span class="team-role">Web Dev &amp; Design Lead</span>
+                        <h3 class="team-name">Arush Rai</h3>
+                        <p class="team-bio">
+                            Architects fast, accessible, responsive websites for partner non-profits and manages zero-cost deployment and SEO setup.
+                        </p>
+                    </div>
+                    <div class="team-focus">Focus: Frontend &amp; Hosting</div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="team-card">
+                    <div>
+                        <div class="team-num">03</div>
+                        <span class="team-role">Community &amp; Outreach Lead</span>
+                        <h3 class="team-name">Aarav Jetly</h3>
+                        <p class="team-bio">
+                            Partners with local businesses for laptop drives, connects with community charities, and coordinates device handoffs to families.
+                        </p>
+                    </div>
+                    <div class="team-focus">Focus: Local Partnerships</div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="team-card">
+                    <div>
+                        <div class="team-num">04</div>
+                        <span class="team-role">Operations &amp; Media Lead</span>
+                        <h3 class="team-name">Nathan Penumudi</h3>
+                        <p class="team-bio">
+                            Coordinates with our fiscal sponsor on donation acknowledgments, tracks inventory, and documents real impact.
+                        </p>
+                    </div>
+                    <div class="team-focus">Focus: Fiscal Sponsorship &amp; Logistics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Open Progress</p>
+                <h2 class="section-title">Impact &amp; Transparency</h2>
+                <p class="section-desc">We start at Day 0. Public metrics are updated manually by our Operations Lead whenever a laptop is delivered or a partner website launches—never automated or inflated.</p>
+            </div>
+
+            <div class="content-cards">
+                <article class="content-card">
+                    <h3>Public Progress Log</h3>
+                    <p>As work begins, we will post dated monthly updates with collected, refurbished, and distributed laptop counts and completed partner websites. Project links and before/after screenshots will be shared only with the partner's permission.</p>
+                    <p class="empty-state">No completed milestones have been published yet. We will add the first update after a project or laptop handoff is complete.</p>
+                </article>
+
+                <article class="content-card">
+                    <h3>Financial Transparency</h3>
+                    <p>HCB publishes our monetary donations and hardware-tool expenses through its public ledger.</p>
+                    <a class="btn btn-outline btn-sm" href="https://hcb.hackclub.com/ambition" target="_blank" rel="noopener noreferrer">View the HCB public ledger</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="privacy" class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Information</p>
+                <h2 class="section-title">Privacy Information</h2>
+                <p class="section-desc">We collect only what we need to coordinate laptop donations and requests or deliver community website projects.</p>
+            </div>
+
+            <div class="content-cards">
+                <article class="content-card">
+                    <h3>What We Collect &amp; How We Use It</h3>
+                    <p>Forms may collect your name, email address or phone number, town, and device or project notes. We use this information to coordinate pickups and handoffs, verify local eligibility, communicate about website projects, and arrange written donation acknowledgments.</p>
+                    <p>We do not sell or rent personal information or share it with marketers. Form submissions are stored with Supabase, our database provider, and are accessible to Ambition's student leadership team. Donor information needed for acknowledgments may be shared with our fiscal sponsor, The Hack Foundation.</p>
+                </article>
+
+                <article class="content-card">
+                    <h3>Sharing &amp; Retention</h3>
+                    <p>Hardware donation records, which may include the donor's name, email, date, and device serial number, are retained securely for fiscal sponsorship compliance. Laptop applicant records are deleted within 60 days after a device is delivered, or sooner upon request. Website application records are kept only as needed to evaluate and deliver a project.</p>
+                    <p>To request deletion of your information or ask a privacy question, email <a href="mailto:contact@ambitionproject.org">contact@ambitionproject.org</a>.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Minimalist Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand">
+                        <span class="footer-monogram">AM</span>
+                        <span class="footer-title">Ambition — Fueling Local Ambition &bull; Community Owned</span>
+                    </div>
+                    <p class="footer-disclosure">
+                        Ambition is a student-led project fiscally sponsored by <strong>The Hack Foundation (d.b.a. Hack Club)</strong>, a 501(c)(3) nonprofit (EIN: 81-2908499). Written donation acknowledgments for laptop donations are coordinated through our fiscal sponsor.
+                    </p>
+                    <p>
+                        <a href="mailto:contact@ambitionproject.org" class="footer-email">Contact: contact@ambitionproject.org</a><br>
+                        <a href="mailto:info@ambitionproject.org" class="footer-email">General information: info@ambitionproject.org</a><br>
+                        <a href="mailto:board@ambitionproject.org" class="footer-email">Board inquiries: board@ambitionproject.org</a>
+                    </p>
+                </div>
+
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Initiatives</h4>
+                        <ul>
+                            <li><a href="#action-hub" onclick="selectActionTab('donate')">Donate Laptops</a></li>
+                            <li><a href="#action-hub" onclick="selectActionTab('request')">Request a Laptop</a></li>
+                            <li><a href="#action-hub" onclick="selectActionTab('website')">Apply for a Website</a></li>
+                            <li><a href="#founding-cohort">Founding Cohort</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>About</h4>
+                        <ul>
+                            <li><a href="#mission">Mission</a></li>
+                            <li><a href="#pillars">Dual Pillars</a></li>
+                            <li><a href="#eligibility">Who We Serve</a></li>
+                            <li><a href="#what-to-expect">What to Expect</a></li>
+                            <li><a href="#team">4-Person Team</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#get-involved">Get Involved</a></li>
+                            <li><a href="#impact">Impact &amp; Transparency</a></li>
+                            <li><a href="#privacy">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ambition. Student-led and fiscally sponsored by The Hack Foundation (d.b.a. Hack Club).</p>
+                <p>Fueling Local Ambition &bull; Community Owned</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    </body>
+</html>
