@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Application | Ambition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand" aria-label="Ambition Home">
+                <span class="monogram">AM</span>
+                <span class="brand-name">Ambition</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="index.html#mission">Mission</a>
+                <a href="index.html#pillars">Programs</a>
+                <a href="index.html#eligibility">Eligibility</a>
+                <a href="index.html#founding-cohort">Founding Cohort</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="index.html#impact">Impact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="index.html#get-involved" class="btn btn-primary btn-sm">Get Involved</a>
+                <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html#mission">Mission</a>
+            <a href="index.html#pillars">Programs</a>
+            <a href="index.html#eligibility">Eligibility</a>
+            <a href="index.html#founding-cohort">Founding Cohort</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="index.html#impact">Impact</a>
+            <a href="index.html#get-involved">Get Involved</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero swiss-grid">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        <span>January 2027 &bull; 2 Positions per Role</span>
+                    </div>
+                    <h1>Apply for a January volunteer role.</h1>
+                    <p>
+                        Ambition is selectively hiring two high school volunteers for each role in January 2027. Applications are evaluated on relevant skills, reliability, initiative, and ability to contribute to a student-led team.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Phase 1 &bull; Application Review</p>
+                    <h2 class="section-title">Apply for one of four volunteer roles.</h2>
+                    <p class="section-desc">
+                        This application is the first phase of the hiring process. Each role has two unpaid volunteer openings for January. Applications are reviewed competitively, and shortlisted applicants will be invited to an interview before final selections are made.
+                    </p>
+                </div>
+
+                <div class="content-cards role-cards" style="margin-bottom: 3rem;">
+                    <article class="content-card">
+                        <h3>Refurbishment Trainee</h3>
+                        <span class="tag tag-green">2 Volunteer Openings</span>
+                        <p>Hardware diagnostics, secure drive wiping, operating system installation, testing, and laptop preparation.</p>
+                        <a class="btn btn-outline btn-sm" href="volunteer.html?role=hardware#application">Apply for Refurbishment</a>
+                    </article>
+                    <article class="content-card">
+                        <h3>Web Development Trainee</h3>
+                        <span class="tag tag-green">2 Volunteer Openings</span>
+                        <p>Lead front-end builds, accessible design, responsive layouts, zero-cost hosting, and project documentation.</p>
+                        <a class="btn btn-outline btn-sm" href="volunteer.html?role=web#application">Apply for Web Dev</a>
+                    </article>
+                    <article class="content-card">
+                        <h3>Community &amp; Outreach Trainee</h3>
+                        <span class="tag tag-green">2 Volunteer Openings</span>
+                        <p>Build local partnerships, organize collection drives, create outreach materials, and coordinate device handoffs.</p>
+                        <a class="btn btn-outline btn-sm" href="volunteer.html?role=outreach#application">Apply for Outreach</a>
+                    </article>
+                    <article class="content-card">
+                        <h3>Operations &amp; Media Trainee</h3>
+                        <span class="tag tag-green">2 Volunteer Openings</span>
+                        <p>Coordinate fiscal-sponsor logistics, inventory, public updates, media, and community impact documentation.</p>
+                        <a class="btn btn-outline btn-sm" href="volunteer.html?role=operations#application">Apply for Operations</a>
+                    </article>
+                </div>
+
+                <div class="action-box" id="application">
+                    <div class="action-body">
+                        <form id="volunteer-form" novalidate>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="volunteer-name" class="form-label">Full Name *</label>
+                                    <input id="volunteer-name" name="name" type="text" maxlength="160" class="form-control" required autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="volunteer-email" class="form-label">Email Address *</label>
+                                    <input id="volunteer-email" name="email" type="email" maxlength="320" class="form-control" required autocomplete="email">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="volunteer-school" class="form-label">School *</label>
+                                    <input id="volunteer-school" name="school" type="text" maxlength="160" class="form-control" required placeholder="High school name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="volunteer-grade" class="form-label">Grade Level *</label>
+                                    <select id="volunteer-grade" name="grade" class="form-control" required>
+                                        <option value="" selected disabled>Select grade</option>
+                                        <option value="9">9th grade</option>
+                                        <option value="10">10th grade</option>
+                                        <option value="11">11th grade</option>
+                                        <option value="12">12th grade</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-town" class="form-label">Town / Municipality *</label>
+                                <input id="volunteer-town" name="town" type="text" maxlength="100" class="form-control" required autocomplete="address-level2">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-interest" class="form-label">Role Applying For *</label>
+                                <select id="volunteer-interest" name="interest" class="form-control" required>
+                                    <option value="" selected disabled>Choose a role</option>
+                                    <option value="hardware">Refurbishment Volunteer</option>
+                                    <option value="web">Web Development Volunteer</option>
+                                    <option value="outreach">Community &amp; Outreach Volunteer</option>
+                                    <option value="operations">Operations &amp; Media Volunteer</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-availability" class="form-label">Availability *</label>
+                                <textarea id="volunteer-availability" name="availability" rows="3" maxlength="2000" class="form-control" required placeholder="Share typical days, times, and the number of hours you could contribute."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-experience" class="form-label">Top Skills and Relevant Experience *</label>
+                                <textarea id="volunteer-experience" name="experience" rows="4" maxlength="4000" class="form-control" required placeholder="Describe your strongest skills, prior projects, achievements, or relevant experience for this role."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-motivation" class="form-label">Why do you want to become a volunteer? *</label>
+                                <textarea id="volunteer-motivation" name="motivation" rows="3" maxlength="4000" class="form-control" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-group-project" class="form-label">Tell us about a time you worked on a group project. *</label>
+                                <textarea id="volunteer-group-project" name="group_project" rows="4" maxlength="4000" class="form-control" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-communication" class="form-label">How do you prefer to communicate? *</label>
+                                <textarea id="volunteer-communication" name="communication" rows="2" maxlength="1000" class="form-control" required placeholder="For example: Discord, text, or email."></textarea>
+                            </div>
+
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="student_confirmation" required>
+                                <span>I am a high school student and confirm that a parent or guardian has reviewed this application if required by my school or local volunteer program.</span>
+                            </label>
+
+                            <div id="submission-error" class="form-error hidden" role="alert"></div>
+
+                            <button type="submit" class="btn btn-primary">Submit Volunteer Application</button>
+                            <p class="form-help" style="margin-top: 1rem;">Questions? Email <a href="mailto:contact@ambitionproject.org">contact@ambitionproject.org</a>.</p>
+                        </form>
+
+                        <div id="form-confirmation" class="confirmation-banner hidden" role="status">
+                            <h3>Volunteer Application Submitted!</h3>
+                            <p>Thank you for applying. This is Phase 1 of the hiring process. Our team will review your application, and shortlisted applicants will be contacted by email to schedule an interview before final selections are made.</p>
+                            <button type="button" id="submit-another" class="btn btn-outline btn-sm">Submit Another Response</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand">
+                        <span class="footer-monogram">AM</span>
+                        <span class="footer-title">Ambition — Fueling Local Ambition &bull; Community Owned</span>
+                    </div>
+                    <p class="footer-disclosure">
+                        Ambition is a student-led project fiscally sponsored by <strong>The Hack Foundation (d.b.a. Hack Club)</strong>, a 501(c)(3) nonprofit (EIN: 81-2908499).
+                    </p>
+                    <p><a href="mailto:contact@ambitionproject.org" class="footer-email">Contact: contact@ambitionproject.org</a></p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="index.html#mission">Mission</a></li>
+                            <li><a href="index.html#pillars">Programs</a></li>
+                            <li><a href="index.html#get-involved">Get Involved</a></li>
+                            <li><a href="index.html#privacy">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ambition. Student-led and fiscally sponsored by The Hack Foundation (d.b.a. Hack Club).</p>
+                <p>Fueling Local Ambition &bull; Community Owned</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', function () {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        const volunteerForm = document.getElementById('volunteer-form');
+        const confirmation = document.getElementById('form-confirmation');
+        const submissionError = document.getElementById('submission-error');
+        const submitAnother = document.getElementById('submit-another');
+        const roleSelect = document.getElementById('volunteer-interest');
+
+        const requestedRole = new URLSearchParams(window.location.search).get('role');
+        if (['hardware', 'web', 'outreach', 'operations'].includes(requestedRole)) {
+            roleSelect.value = requestedRole;
+        }
+
+        volunteerForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            if (!volunteerForm.reportValidity()) {
+                return;
+            }
+
+            const submitButton = volunteerForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            const formData = new FormData(volunteerForm);
+
+            submissionError.classList.add('hidden');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            try {
+                if (!window.supabase || !window.SUPABASE_CONFIG) {
+                    throw new Error('Supabase is not available.');
+                }
+
+                const config = window.SUPABASE_CONFIG;
+                const supabaseClient = window.supabase.createClient(config.url, config.publishableKey);
+
+                const experience = formData.get('experience').trim();
+                const { error } = await supabaseClient
+                    .from('action_submissions')
+                    .insert({
+                        submission_type: 'volunteer',
+                        name: formData.get('name').trim(),
+                        email: formData.get('email').trim(),
+                        town: formData.get('town').trim(),
+                        notes: experience || null,
+                        volunteer_school: formData.get('school').trim(),
+                        volunteer_grade: formData.get('grade'),
+                        volunteer_interest: formData.get('interest'),
+                        availability: formData.get('availability').trim(),
+                        volunteer_motivation: formData.get('motivation').trim(),
+                        volunteer_group_project: formData.get('group_project').trim(),
+                        volunteer_communication: formData.get('communication').trim()
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                volunteerForm.classList.add('hidden');
+                confirmation.classList.remove('hidden');
+                volunteerForm.reset();
+            } catch (error) {
+                console.error('Unable to submit the volunteer application.', error);
+                submissionError.textContent = 'We could not submit your application. Please try again in a moment or email contact@ambitionproject.org.';
+                submissionError.classList.remove('hidden');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = originalText;
+            }
+        });
+
+        submitAnother.addEventListener('click', function () {
+            confirmation.classList.add('hidden');
+            volunteerForm.classList.remove('hidden');
+            document.getElementById('volunteer-name').focus();
+        });
+    </script>
+</body>
+</html>

@@ -23,13 +23,11 @@
             --radius-lg: 14px;
             --container-max: 1180px;
         }
-
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-
         html {
             scroll-behavior: smooth;
             font-size: 16px;
@@ -926,6 +924,16 @@
             }
         }
 
+        .role-cards .tag {
+            align-self: flex-start;
+        }
+
+        @media (min-width: 1024px) {
+            .role-cards {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
         .content-card {
             display: flex;
             flex-direction: column;
@@ -1209,4 +1217,4 @@
                 justify-content: space-between;
             }
         }
-    
+
